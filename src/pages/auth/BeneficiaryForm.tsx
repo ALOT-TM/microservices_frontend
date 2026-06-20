@@ -181,7 +181,7 @@ export const BeneficiaryForm = () => {
           institutionTypeId: Number(tipoInstitucion),
         });
 
-        const addressResponse = await api.post("/addresses", {
+        const addressResponse = await api.post("/beneficiary-addresses", {
           street1,
           street2: street2 || null,
           city,
@@ -229,7 +229,7 @@ export const BeneficiaryForm = () => {
       try {
         const [institutionTypes, countries] = await Promise.all([
           api.get("/institution-types"),
-          api.get("/countries"),
+          api.get("/beneficiary-countries"),
         ]);
         setInstitutionOptions(
           (institutionTypes.data || []).map((item: any) => ({
